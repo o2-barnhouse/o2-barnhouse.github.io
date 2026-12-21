@@ -1,0 +1,43 @@
+:root {
+  /* Постоянные цвета материалов: текст на фото, лиственница фронтона */
+  --c-paper: #fbfaf8;
+  --c-ink: #191714;        /* чёрный фальц */
+  --c-larch: #9a5b2a;      /* лиственница фронтона */
+  --c-larch-light: #ecd9c3;
+
+  /* Поверхности и текст: лён и хвоя — лес на склонах за домами */
+  --bg: #ebe5da;              /* фон страницы, лён */
+  --bg-alt: #e0d8cb;          /* галерея */
+  --bg-warm: #e5dbcc;         /* отзывы */
+  --bg-dark: #1b2822;         /* «Где мы», бронь — хвоя */
+  --bg-card: #f6f2eb;         /* карточка брони */
+  --bg-map: #e0d8cb;
+  --fg: #18201c;
+  --fg-soft: #545a52;
+  --line: #d5ccbd;
+  --line-strong: rgba(24, 32, 28, .16);
+  --fg-on-dark: #e8ebe4;
+  --fg-on-dark-soft: #9dafa4;
+  --line-on-dark: rgba(232, 235, 228, .15);
+  --field: #fdfbf7;
+  --field-line: #cfc5b5;
+  --field-line-hover: #a39886;
+  --field-hover: #efe9df;
+  --btn: #1b2822;
+  --btn-fg: #f3efe7;
+  --btn-hover: #9a5b2a;
+  --accent: #8e5426;
+
+  --font-sans: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --s-1: .5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: clamp(2rem, 3vw, 3rem);
+  --s-5: clamp(3rem, 7vw, 8rem);
+  --s-6: clamp(4rem, 8vw, 9rem);
+  --side: clamp(1.25rem, 3.8vw, 6rem);
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+

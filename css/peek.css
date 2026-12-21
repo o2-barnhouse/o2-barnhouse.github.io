@@ -1,0 +1,69 @@
+/* «Заглянуть в дом»: окно в форме фронтона растёт на прокрутке и открывает гостиную */
+.peek {
+  position: relative; block-size: 260svh;
+  --s: 1;           /* масштаб окна, 1 — маленький дом в центре */
+  --w: min(44vmin, 34rem);
+  --h: calc(var(--w) * 1.22);
+}
+.peek-sticky {
+  position: sticky; inset-block-start: 0;
+  block-size: 100svh; overflow: hidden;
+  display: grid; place-items: center;
+}
+.peek-window {
+  position: absolute; inset: 0;
+  clip-path: polygon(
+    50% calc(50% - var(--h) * var(--s) * .5),
+    calc(50% + var(--w) * var(--s) * .5) calc(50% - var(--h) * var(--s) * .08),
+    calc(50% + var(--w) * var(--s) * .5) calc(50% + var(--h) * var(--s) * .5),
+    calc(50% - var(--w) * var(--s) * .5) calc(50% + var(--h) * var(--s) * .5),
+    calc(50% - var(--w) * var(--s) * .5) calc(50% - var(--h) * var(--s) * .08)
+  );
+}
+.peek-window picture { display: contents; }
+.peek-window img {
+  inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 45%;
+  /* в начале окно смотрит сквозь стекло гостиной, к концу кадр встаёт на место */
+  transform: translate(calc(var(--pan, 1) * 12%), calc(var(--pan, 1) * 28%)) scale(var(--zoom, 1.32)); will-change: transform;
+}
+.peek-frame {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: var(--frame, 1);
+}
+.peek-frame svg { inline-size: 100%; block-size: 100%; }
+.peek-intro { position: absolute; z-index: 2; margin: 0; }
+.peek-intro {
+  inset-inline-start: var(--side); inset-block-start: 50%;
+  translate: 0 -50%;
+  max-inline-size: min(24rem, 26vw);
+  opacity: var(--intro, 1);
+}
+.peek-intro h2 { margin: 0 0 .9rem; font-size: clamp(2.5rem, 4vw, 4.5rem); font-weight: 440; letter-spacing: -0.03em; line-height: 1.04; }
+.peek-intro p { margin: 0; color: var(--fg-soft); font-size: 1.0625rem; line-height: 1.5; }
+@media (max-width: 760px) {
+  .peek { --w: 64vw; }
+  .peek-window img { object-position: 34% 50%; }
+  .peek-intro { inset-block-start: auto; inset-block-end: calc(5.5rem + env(safe-area-inset-bottom)); translate: none; max-inline-size: none; inset-inline-end: var(--side); text-align: center; }
+  .peek-intro h2 { font-size: 1.75rem; }
+}
+/* Без JS (или пока он грузится) окно сразу открыто: гостиная целиком, без сцены на прокрутке. */
+html:not(.js) .peek { block-size: auto; --s: 12; --pan: 0; }
+html:not(.js) .peek-sticky { position: relative; block-size: auto; aspect-ratio: 3 / 2; }
+html:not(.js) .peek-window img { transform: none; }
+html:not(.js) .peek-frame, html:not(.js) .peek-intro { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .peek { block-size: auto; }
+  .peek-sticky { position: relative; block-size: auto; aspect-ratio: 3 / 2; }
+  .peek { --s: 12; }
+  .peek-window picture { display: contents; }
+  .peek-window img { transform: none; }
+  .peek { --pan: 0; }
+  .peek-frame, .peek-intro { display: none; }
+}
+.peek-frame {
+  inset: auto; left: 50%; top: 50%;
+  inline-size: calc(var(--w) * var(--s));
+  block-size: calc(var(--w) * 1.22 * var(--s));
+  translate: -50% -50%;
+}

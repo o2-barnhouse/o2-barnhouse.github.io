@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.0625rem/1.5 var(--font-sans);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+::selection { background: var(--c-larch-light); color: var(--c-ink); }
+:focus-visible { outline: 2px solid var(--c-larch); outline-offset: 3px; }
+/* Блоки, куда ведут ссылки меню, получают фокус программно — рамку вокруг целого блока не рисуем */
+[tabindex="-1"]:focus { outline: none; }
+.skip { position: absolute; left: var(--side); top: -4rem; z-index: 10; background: var(--btn); color: var(--btn-fg); padding: .6rem 1rem; border-radius: 2px; }
+.skip:focus { top: 1rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65em;
+  min-block-size: 3.25rem; padding: .85em 1.6em;
+  background: var(--btn); color: var(--btn-fg);
+  border: 0; border-radius: 2px;
+  font: 500 1.0625rem/1.2 var(--font-sans); letter-spacing: -.005em;
+  text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: background-color .35s var(--ease-out), transform .2s var(--ease-out);
+}
+.btn-primary:hover { background: var(--btn-hover); }
+.btn-primary:active { transform: scale(.985); }
+.btn-primary svg { inline-size: 1.15em; block-size: 1.15em; flex: none; }
